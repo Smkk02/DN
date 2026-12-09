@@ -1,6 +1,6 @@
 
 import { useLayoutEffect, useRef } from "react";
-import metalLogo from "../assets/sk-metal-logo.png";
+import metalLogo from "./sk-metal-logo.png";
 import "./SKIntro.css";
 
 const brushStrokes = [
