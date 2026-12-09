@@ -1,11 +1,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
-import "./components/WelcomeControls.css";
-import SKIntro from "./components/SKIntro";
-import "./components/ModernDialogs.css";
-import EntranceGate from "./components/EntranceGate";
-import metalLogo from "./assets/sk-metal-logo.png";
+import "./WelcomeControls.css";
+import SKIntro from "./SKIntro";
+import "./ModernDialogs.css";
+import EntranceGate from "./EntranceGate";
+import metalLogo from "./sk-metal-logo.png";
 
 const SITE_VERSION = "1.0.2";
 
