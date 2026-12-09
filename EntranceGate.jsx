@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import metalLogo from "../assets/sk-metal-logo.png";
+import metalLogo from "./sk-metal-logo.png";
 import "./EntranceGate.css";
 import "./ModernDialogs.css";
 
