@@ -1,0 +1,42 @@
+.sk-intro {
+  isolation: isolate;
+}
+
+.sk-intro-blackout {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  background: #000;
+  transition: opacity .32s ease-out;
+}
+
+.sk-intro-blackout.is-revealed {
+  opacity: 0;
+}
+
+.sk-intro-camera {
+  position: relative;
+  z-index: 10001;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.sk-intro-cuts {
+  z-index: 10002;
+}
+
+.sk-intro-flash {
+  z-index: 10003;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-intro-blackout {
+    display: none;
+  }
+
+  .sk-intro-camera {
+    transform: none !important;
+  }
+}

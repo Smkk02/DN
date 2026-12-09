@@ -1,0 +1,45 @@
+
+.sk-welcome-graphic {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sk-welcome-svg {
+  display: block;
+  width: min(94vw, 760px);
+  height: auto;
+  overflow: visible;
+  flex: 0 1 auto;
+}
+
+.sk-welcome-facet {
+  will-change: opacity, transform;
+}
+
+.sk-welcome-sweep,
+.sk-welcome-sweep-cool {
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 480px) {
+  .sk-welcome-svg {
+    width: 94vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-welcome-facet {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sk-welcome-sweep,
+  .sk-welcome-sweep-cool {
+    display: none !important;
+  }
+}

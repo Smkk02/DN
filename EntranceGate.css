@@ -1,0 +1,587 @@
+
+.entry-winter-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #030304;
+}
+
+.entry-color-field {
+  position: absolute;
+  inset: -20%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.entry-color-blue,
+.entry-color-red {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  min-width: 380px;
+  min-height: 380px;
+  max-width: 850px;
+  max-height: 850px;
+  border-radius: 50%;
+  filter: blur(115px);
+  will-change: transform;
+}
+
+.entry-color-blue {
+  top: 4%;
+  left: -20%;
+  background: radial-gradient(circle, rgba(26,78,165,.48), rgba(17,42,94,.15) 48%, transparent 72%);
+  animation: entry-blue-flow 26s ease-in-out infinite alternate;
+}
+
+.entry-color-red {
+  right: -20%;
+  bottom: -8%;
+  background: radial-gradient(circle, rgba(132,25,45,.4), rgba(83,16,33,.13) 48%, transparent 72%);
+  animation: entry-red-flow 31s ease-in-out infinite alternate;
+}
+
+@keyframes entry-blue-flow {
+  0% { transform: translate3d(0,0,0) scale(.9); }
+  100% { transform: translate3d(22vw,15vh,0) scale(1.2); }
+}
+
+@keyframes entry-red-flow {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  100% { transform: translate3d(-22vw,-16vh,0) scale(1.18); }
+}
+
+/* Снег */
+
+.entry-winter-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.entry-snow-particle {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(235,243,255,.9);
+  box-shadow: 0 0 5px rgba(190,215,255,.32);
+  filter: blur(var(--snow-blur,0px));
+  animation: entry-snowfall linear infinite;
+  will-change: transform;
+}
+
+@keyframes entry-snowfall {
+  0% { transform: translate3d(0,-12vh,0); }
+  100% { transform: translate3d(var(--snow-drift),115vh,0); }
+}
+
+/* Логотип */
+
+.entry-logo-stage {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  left: 50%;
+  width: min(37vw,205px);
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  isolation: isolate;
+  overflow: visible;
+  animation: entry-logo-arrive 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.entry-logo-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(132,165,210,.12));
+  animation: entry-logo-breathe 7s ease-in-out 1.4s infinite;
+}
+
+.entry-logo-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    112deg,
+    transparent 40%,
+    rgba(255,255,255,.08) 45%,
+    rgba(255,255,255,.98) 49%,
+    rgba(205,225,255,.62) 51%,
+    rgba(255,255,255,.12) 54%,
+    transparent 59%
+  );
+
+  background-size: 260% 100%;
+  background-position: 150% center;
+
+  -webkit-mask-image: url("../assets/sk-metal-logo.png");
+  mask-image: url("../assets/sk-metal-logo.png");
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  -webkit-mask-size: contain;
+  mask-size: contain;
+
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+
+  mix-blend-mode: screen;
+  opacity: 0;
+
+  animation: entry-metal-pass 6.5s cubic-bezier(.4,0,.2,1) 1.6s infinite;
+}
+
+.entry-logo-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 17%;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(111,150,210,.16),rgba(95,25,48,.07) 48%,transparent 72%);
+  filter: blur(28px);
+  opacity: .45;
+  animation: entry-logo-aura 6s ease-in-out infinite;
+}
+
+@keyframes entry-logo-arrive {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,-44%) scale(.82);
+    filter: blur(9px);
+  }
+  70% { opacity: 1; filter: blur(0); }
+  100% {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes entry-logo-breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+@keyframes entry-metal-pass {
+  0%,15% {
+    opacity: 0;
+    background-position: 150% center;
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  43% {
+    opacity: .75;
+    background-position: -60% center;
+  }
+
+  50%,100% {
+    opacity: 0;
+    background-position: -60% center;
+  }
+}
+
+@keyframes entry-logo-aura {
+  0%,100% { opacity: .28; transform: scale(.92); }
+  50% { opacity: .68; transform: scale(1.12); }
+}
+
+/* Кнопки */
+
+.entry-control {
+  position: absolute;
+  z-index: 4;
+  top: 57%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(82%,330px);
+  transform: translateX(-50%);
+}
+
+.entry-main-action,
+.entry-support-action,
+.entry-continue-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  flex-shrink: 0;
+  color: #f5f6fa;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease;
+}
+
+/* Основная кнопка */
+
+.entry-main-action {
+  width: 100%;
+  min-height: 61px;
+  padding: 0 24px;
+  gap: 13px;
+  border: 1px solid rgba(125,54,76,.22);
+  border-radius: 999px;
+  background: linear-gradient(110deg,#08090d 0%,#241018 38%,#421322 65%,#10213e 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -12px 28px rgba(0,0,0,.3), 0 12px 35px rgba(0,0,0,.45), 0 0 28px rgba(71,20,42,.13);
+  animation: entry-button-appear .9s ease .25s both;
+}
+
+.entry-main-action:hover {
+  background: linear-gradient(110deg,#0b0d13 0%,#351321 38%,#64192d 65%,#17335e 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), inset 0 -12px 28px rgba(0,0,0,.25), 0 14px 42px rgba(0,0,0,.48), 0 0 35px rgba(78,28,57,.2), 0 0 30px rgba(30,66,125,.12);
+}
+
+/* Переливание */
+
+.entry-main-action::before,
+.entry-support-action::before,
+.entry-continue-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg,transparent 10%,rgba(103,37,61,.22) 35%,rgba(65,103,168,.2) 55%,transparent 82%);
+  background-size: 220% 100%;
+  background-position: 150% center;
+  animation: entry-button-shimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.entry-main-action > *,
+.entry-support-action > *,
+.entry-continue-button > * {
+  position: relative;
+  z-index: 1;
+}
+
+.entry-main-action:active,
+.entry-support-action:active,
+.entry-continue-button:active {
+  transform: scale(.97);
+}
+
+.entry-main-symbol {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: rgba(235,242,255,.9);
+}
+
+.entry-main-symbol svg,
+.entry-continue-button svg {
+  width: 100%;
+  height: 100%;
+}
+
+.entry-main-copy {
+  display: flex;
+  align-items: center;
+}
+
+.entry-main-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* Помощь */
+
+.entry-support-action {
+  width: 100%;
+  min-height: 55px;
+  padding: 0 20px;
+  gap: 11px;
+  border: 1px solid rgba(117,48,69,.2);
+  border-radius: 999px;
+  background: linear-gradient(110deg,rgba(8,9,13,.94),rgba(34,15,25,.88) 52%,rgba(15,29,51,.92));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: rgba(235,231,238,.9);
+}
+
+.entry-support-action:hover {
+  background: linear-gradient(110deg,rgba(14,14,20,.98),rgba(66,20,40,.94) 52%,rgba(24,48,82,.96));
+  color: #fff;
+  border-color: rgba(110,67,103,.25);
+}
+
+.entry-support-symbol {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  opacity: .75;
+}
+
+.entry-support-symbol svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.entry-support-copy {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+@keyframes entry-button-appear {
+  from { opacity: 0; transform: translateY(17px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entry-button-shimmer {
+  0%,65%,100% { background-position: 150% center; }
+  85% { background-position: -100% center; }
+}
+
+/* Диалог выбора устройства */
+
+.entry-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  animation: entry-overlay-in .25s ease both;
+}
+
+.entry-dialog {
+  width: min(100%,520px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 27px;
+  background: radial-gradient(ellipse at 5% 0%,rgba(40,76,130,.18),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(112,28,48,.14),transparent 55%),rgba(12,13,17,.97);
+  box-shadow: 0 30px 100px rgba(0,0,0,.65);
+  animation: entry-dialog-in .4s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.entry-dialog-content {
+  padding: 29px;
+}
+
+.entry-dialog-heading {
+  margin-bottom: 27px;
+}
+
+.entry-dialog-eyebrow {
+  color: rgba(157,177,211,.65);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+
+.entry-dialog-heading h2 {
+  margin: 9px 0 0;
+  color: #f5f5f7;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+
+.entry-device-list {
+  display: grid;
+  gap: 10px;
+}
+
+.entry-device-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 75px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 17px;
+  background: rgba(255,255,255,.025);
+  color: #e9eaf0;
+  text-align: left;
+  cursor: pointer;
+  transition: background .25s ease,border-color .25s ease,transform .25s ease;
+}
+
+.entry-device-option.is-selected {
+  border-color: rgba(107,151,218,.42);
+  background: rgba(53,89,143,.16);
+}
+
+.entry-device-option:active {
+  transform: scale(.985);
+}
+
+.entry-device-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  color: rgba(191,210,242,.8);
+}
+
+.entry-device-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.entry-device-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.entry-device-indicator {
+  width: 15px;
+  height: 15px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  transition: all .25s ease;
+}
+
+.entry-device-option.is-selected .entry-device-indicator {
+  border: 4px solid #a8c6f4;
+  background: #243f69;
+  box-shadow: 0 0 12px rgba(116,164,232,.35);
+}
+
+.entry-continue-button {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 21px;
+  padding: 0 20px;
+  border: 1px solid rgba(125,54,76,.22);
+  border-radius: 999px;
+  background: linear-gradient(110deg,#090a0f 0%,#341321 40%,#59182e 68%,#152c50 100%);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1),inset 0 -10px 24px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+}
+
+.entry-continue-button svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* Переходы */
+
+@keyframes entry-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes entry-dialog-in {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Мобильная адаптация */
+
+@media (max-width: 600px) {
+  .entry-logo-stage {
+    top: 27%;
+    width: min(43vw,175px);
+    max-width: 175px;
+  }
+
+  .entry-control {
+    top: 57%;
+    width: min(82%,330px);
+    gap: 14px;
+  }
+
+  .entry-main-action {
+    width: 100%;
+    min-height: 61px;
+    border-radius: 999px;
+  }
+
+  .entry-support-action {
+    width: 100%;
+    min-height: 55px;
+    border-radius: 999px;
+  }
+
+  .entry-color-blue,
+  .entry-color-red {
+    filter: blur(90px);
+  }
+
+  .entry-dialog-content {
+    padding: 25px;
+  }
+}
+
+@media (max-height: 650px) {
+  .entry-logo-stage {
+    top: 23%;
+    width: min(32vw,145px);
+    max-width: 145px;
+  }
+
+  .entry-control {
+    top: 54%;
+    gap: 10px;
+  }
+
+  .entry-main-action {
+    min-height: 55px;
+    border-radius: 999px;
+  }
+
+  .entry-support-action {
+    min-height: 48px;
+    border-radius: 999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-color-blue,
+  .entry-color-red,
+  .entry-snow-particle,
+  .entry-logo-stage,
+  .entry-logo-image,
+  .entry-logo-shine,
+  .entry-logo-glow,
+  .entry-main-action,
+  .entry-main-action::before,
+  .entry-support-action::before,
+  .entry-continue-button::before {
+    animation: none !important;
+  }
+}
